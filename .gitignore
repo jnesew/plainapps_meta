@@ -1,0 +1,12 @@
+# Local notes and working material
+/.private/
+/notes.local.md
+
+# Editors and desktop metadata
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
