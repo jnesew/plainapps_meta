@@ -1,19 +1,19 @@
 # Contributing to the PlainApps handbook
 
-Start with the [family principles](README.md#principles). This repository is for decisions that help people design, build or maintain more than one PlainApps app. Take individual bug reports, feature requests and implementation changes to the [relevant app repository](docs/projects.md#where-to-check) when available.
+Use this repository for [guidance](README.md#principles) that applies across apps. For a bug or feature specific to one app, use its [repository](docs/projects.md#where-to-check) when available.
 
 ## Proposing a change
 
-Open an issue for discussion or submit a focused pull request. Describe the problem, give a concrete example and explain which apps would be affected. A useful test for a new rule is whether it would help someone make a decision in another app.
+Open an issue or a focused pull request. Describe the problem, give an example and explain which apps would be affected.
 
-- Distinguish a proposed standard from a recommendation or an observation about current behavior. Explain where an exception makes sense.
-- Edit the guide that owns the subject and link to it from related pages. Keep app-specific commands, release history and implementation details in the app.
-- If the proposal changes an existing commitment, describe the impact on users and the work each affected app would need. Merging handbook text alone leaves each app's current commitments in place.
+- Write in plain language. Use the task or the app as the subject. Avoid speaking on behalf of a team.
+- Distinguish current behavior from a proposal. Explain any exceptions and the impact on existing users.
+- Edit the relevant guide and link to it elsewhere. Keep implementation details and release history in the app repository.
 
 ## Before submitting
 
-Read the rendered Markdown, follow changed links and check table headings and examples. Verify app-specific claims against the source you reviewed. Mention any checks you could not perform. For a handbook-only change, documentation checks are sufficient.
+Check the rendered Markdown, links, tables and factual claims. Mention anything you couldn't verify. Handbook edits need no Android build.
 
-Keep local paths, private notes and credentials out of examples. Unreleased apps may be mentioned by name. Wait for a public release before linking to their repositories or downloads.
+Omit local paths, private notes and credentials. Unreleased apps can be named. Wait for a public release before linking to them.
 
-The handbook uses [the Unlicense](LICENSE). Submit only material you can share on those terms. Each application has its own licensing information.
+Submit only material you can share under [the Unlicense](LICENSE).

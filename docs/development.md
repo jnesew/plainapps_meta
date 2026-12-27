@@ -4,7 +4,7 @@
 
 ## Design from the task
 
-Start a change with one sentence a user could say. For example, “I want to save this song without interrupting the album.” In PMusic, tapping the heart should update Favorites and leave the queue, playback position and source file alone. That sentence gives the developer a test and the designer a reason to separate the heart from the play action.
+“Save this song without interrupting the album” gives both a design decision and a test. Keep the heart separate from Play. Tapping it should update Favorites and leave playback, the queue and the file alone.
 
 ### Shared standards
 
@@ -20,9 +20,9 @@ Start a change with one sentence a user could say. For example, “I want to sav
 
 **Let the control confirm the action.** If the result is already clear where the user is looking, skip the success toast, snackbar or extra status line. Before adding a message, ask what the user would miss without it.
 
-In an earlier PComics version, marking a favorite or bookmarking a page changed the icon and also showed a toast. The icon already answered “Did that work?” and continued to show the answer after the toast disappeared. Use distinct outlined and filled states for both actions. Tapping again should visibly clear the mark just as quietly.
+An earlier PComics version showed a toast whenever the favorite or bookmark icon changed. An outlined or filled icon already shows the result in both directions and stays visible after a toast would disappear.
 
-Extra feedback earns its place when it gives the user something useful. A snackbar can offer **Undo** after a row disappears. A message can confirm an export that finished off screen. If a bookmark fails to save, restore the previous state and explain the failure.
+Use a message to offer **Undo** after removing a row, confirm an off-screen export or explain a failed save. If a bookmark fails to save, restore the previous state.
 
 ### Checks for designers and implementers
 
@@ -34,9 +34,9 @@ Extra feedback earns its place when it gives the user something useful. A snackb
 
 Prefer a public Android API when it does the job well. Use an established library when it materially improves reliability, compatibility or maintenance. For a new runtime dependency, record its purpose, license, transitive additions, minimum SDK impact and any new access. Pin versions and use the project's dependency verification process.
 
-Choose technology in the context of the app. Kotlin is the recommended language for new projects. Views and Compose can coexist across the family. A language change creates no requirement to replace a working UI, database or build system.
+Prefer Kotlin for new projects. Keep working UI, storage and build choices independent of language migrations.
 
-Share a component when two apps have the same behavior and tests, and someone can maintain it. Audio interruption handling is a plausible candidate. Chapter navigation and playlist order belong with the apps that define them. A short shared guideline is often enough.
+Share code where behavior and tests match, such as handling audio interruptions. Keep chapter navigation and playlist ordering specific to each player.
 
 ## Documentation that stays useful
 
@@ -60,14 +60,14 @@ Match the checks to the change. For a documentation edit, verify the links and f
 
 For release review, cover a clean install and an in-place upgrade where a previous build exists. Exercise the core path on the minimum and a recent stable Android version, plus any intermediate version where behavior changes. Check accessibility and larger layouts on changed screens. Use physical devices for hardware-dependent claims such as audio routing.
 
-| App | A useful regression check |
+| Task | Regression check |
 | --- | --- |
-| PComics | Bookmark a page, change the layout and reopen the issue. Check that toggling the bookmark updates the icon without a success toast. Verify the same page and untouched source. |
-| PAudioBooks | Pause mid-chapter, close the player and resume offline. Verify position, speed and bookmarks. |
-| PPodcast | Queue a downloaded episode followed by a stream. Enable Offline mode. Check playback, the transition and background traffic. |
-| PMusic | Favorite a track during album playback. Check the next track, restart and verify Favorites. |
-| PRSS | Save an article, run cleanup, disconnect and reopen it. Verify the saved text and read state. |
+| Bookmark a page | Toggle the bookmark without a success toast. Change layout and reopen the same page. Check the original file is untouched. |
+| Resume listening | Pause mid-chapter and reopen offline. Verify position, speed and bookmarks. |
+| Go offline | Queue a download followed by a stream. Enable Offline mode. Check playback, the transition and background traffic. |
+| Save a favorite | Mark a track during album playback. Check the next track, restart and verify Favorites. |
+| Save an article | Run cleanup, disconnect and reopen the saved article. Verify its text and read state. |
 
 ## Documenting a difference
 
-A good note names the decision, the reason, the user impact, the evidence and when to review it again. For example, an app retaining an older target SDK can name the untested playback transition and the device check needed before raising it. Keep the detail with the app and add a line to the [register](projects.md) if it affects the family.
+Record the reason, evidence, user impact and when to revisit the decision in the app’s docs. Summarize lasting differences in the [register](projects.md).

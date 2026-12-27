@@ -4,7 +4,7 @@
 
 ## Platform support
 
-Design for Android phones and usable layouts on larger screens, in landscape and in resizable windows. Keep core tasks available on Android-based systems without Google Play services. Treat dedicated TV, car and watch experiences as individual product decisions. Document which surfaces have actually been tested.
+Design for phones, larger screens, landscape and resizable windows. Core features should work without Google Play services. Decide TV, car and watch support per app.
 
 | Setting | Family default | When to revisit |
 | --- | --- | --- |
@@ -12,11 +12,11 @@ Design for Android phones and usable layouts on larger screens, in landscape and
 | `targetSdk` | Aim for the latest stable behavior the app has verified. Review each stable platform release and the requirements of any distribution channel in use. | Check behavior changes, especially file access, background work, media controls, window layout and navigation. Record any delay and what would clear it. |
 | `compileSdk` | Use a stable SDK supported by the toolchain. Guard newer calls and provide fallbacks down to the app's minimum. | Review when tooling, dependencies or a feature need new APIs. Give target changes their own review. |
 
-The minimum sets the install floor. The target selects platform behavior. The compile level controls which APIs the build can use. Report the **versions tested** separately. A target of 36 alone says nothing about a test run on 37 or a maximum supported version. See Android's [build settings](https://developer.android.com/build) and [API level table](https://developer.android.com/guide/topics/manifest/uses-sdk-element).
+Report tested devices and Android versions separately. The target SDK sets runtime behavior. It says nothing about the highest version tested. See Android's [build settings](https://developer.android.com/build) and [API level table](https://developer.android.com/guide/topics/manifest/uses-sdk-element).
 
 ## Access by task
 
-Start with the user's action and work outward. What must the app read or change, for how long, and what should still work if access is refused?
+What must the app read or change, for how long, and what should still work if access is refused?
 
 | Task | Start with | Recovery or limit |
 | --- | --- | --- |
@@ -26,22 +26,17 @@ Start with the user's action and work outward. What must the app read or change,
 | Continue listening with the screen off | Playback service tied to active listening | Test pausing, stopping and interruptions. Justify wake locks independently for each player. |
 | Refresh subscriptions | Manual refresh and a user-controllable schedule | Respect network preferences. Avoid repeated retries. Preserve saved content when refresh fails. |
 
-Use the [Storage Access Framework](https://developer.android.com/training/data-storage/shared/documents-files) for user-selected documents and folders. A folder grant can be the right size for a multi-file book. Avoid device-wide scanning when the user has already told us where the books are.
+Use the [Storage Access Framework](https://developer.android.com/training/data-storage/shared/documents-files) for user-selected documents and folders. One folder grant can cover every chapter of a book without scanning the device.
 
 ## Network boundaries
 
-**Local only** means the app can do its job without initiating network requests. Keep internet access out of these apps, including libraries that would add it. A separately installed updater or a document provider can have its own network behavior. Describe the boundary accurately.
+**Local files.** Keep internet access out of local readers and players, including dependencies. Use embedded artwork, nearby files or a placeholder. A document provider or separate updater may make its own connections.
 
-- **PComics** keeps its zero-requested-permissions design. Use the chosen documents and local metadata.
-- **PAudioBooks** plays local books. Its playback service and screen-off wake lock have specific jobs. A missing cover gets a local fallback.
-- **PMusic** scans chosen folders and uses embedded or local art. Test playback before adopting any other player's permissions.
+**Feeds and streams.** Explain which action contacts which service, including third-party lookups such as resolving an Apple Podcasts link. Let users control scheduled refreshes and downloads. Keep saved articles and downloaded episodes available when a request fails.
 
-**Connected when needed** allows data transfers that serve a requested feature, including scheduled work. Show what triggers connections, which services receive them and how to stop background activity.
+**Offline mode.** If the app offers this switch, stop all app requests, including background work. If the next item requires streaming, explain why playback stopped. An app that only caches articles should describe what remains readable offline.
 
-- **PPodcast** needs feeds, artwork, chapters, streams and downloads. Resolving an Apple Podcasts link can contact Apple. Offline mode must stop background requests too. When the next episode is unavailable offline, explain why playback stopped.
-- **PRSS** refreshes configured sources and can fetch thumbnails for source views. Keep cached articles readable when refresh fails. Preserve saved items through routine cleanup. Distinguish offline reading from a switch that blocks all traffic.
-
-Avoid family accounts, advertising SDKs, analytics and automatic crash uploads. A private feed may need its own credentials. Keep them scoped to that source and out of logs, screenshots and routine exports. Make optional network features easy to identify and disable.
+Avoid shared accounts, advertising SDKs, analytics and automatic crash uploads. Keep private feed credentials scoped to their source and out of logs, screenshots and routine exports.
 
 ## Reviewing an access change
 

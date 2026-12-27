@@ -2,7 +2,7 @@
 
 [PlainApps handbook](../README.md) · Proposed standard based on PComics, PAudioBooks and PPodcast
 
-Each app ships independently. Pick the visible version for the whole release, keep Android's update code separate and record what actually reached users. The handbook's own draft number has no effect on app versions.
+Each app ships independently. Choose one version per release cycle and track Android update codes separately.
 
 ## Choose a visible version
 
@@ -16,7 +16,7 @@ Use `MAJOR.MINOR.PATCH` for stable releases, including during `0.x` development.
 
 A data-preserving migration or Kotlin conversion alone can ship as a patch. A required reset needs a separate justification and recovery plan. Documentation and tooling changes can wait for the next release.
 
-Check the app's local and distributed versions, including previews. If this cycle already has a suitable target, reuse it across branches and builds. Otherwise select the next version from the higher applicable baseline according to the app's release guide. Compare components numerically. Revisit the target if the scope grows.
+Compare local and distributed versions numerically, including previews. Use the higher applicable baseline under the app’s release rules. Reuse the target across branches unless the scope requires a larger bump.
 
 ## Choose a distribution path
 
@@ -27,20 +27,20 @@ Check the app's local and distributed versions, including previews. If this cycl
 | Preview of the final APK | `1.3.0` marked as a prerelease | Use when the exact tested APK may become stable. Keep its bytes, code and tag unchanged on promotion. |
 | Stable | `1.3.0` | Publish the accepted artifact and final notes. Use the tag `v1.3.0`. |
 
-A prerelease label describes distribution. A suffix is part of the installed version name. Removing a suffix requires a different APK. Follow the app's established path so update tools and testers know what to expect.
+Removing an installed version suffix requires a new APK. Changing only the distribution label leaves the APK intact.
 
 ## Assign the Android update code
 
-Use a positive integer `versionCode` per application ID. For each changed APK going to users or testers under that ID, allocate a code above the highest already assigned or distributed code, including previews. Use the cycle's reserved code for its first distribution. Local rebuilds alone need no bump. Never derive the code by joining version components.
+Track a positive integer `versionCode` per application ID. Reserve a code above the highest assigned or distributed code, including previews. Use it for the first distribution. Each changed APK sent to testers or users needs a higher code. Local rebuilds can reuse it.
 
-For example, assume the highest assigned code is 41 and the next target is `1.3.0`. Choose **one** path.
+Two possible paths from code 41 to version `1.3.0` follow.
 
 | Path | First test | Second test | Stable |
 | --- | --- | --- | --- |
 | Numbered candidates | `1.3.0-rc.1` (42) | `1.3.0-rc.2` (43) | `1.3.0` (44) |
 | Same APK promoted | `1.3.0` (42) | Retest identical APK (42) | Promote identical APK (42) |
 
-If the preview changes, assign a new code and follow the project's rules for a fresh version and tag. Keep previously distributed artifacts identifiable. See [Android app versioning](https://developer.android.com/studio/publish/versioning).
+Keep published tags and artifacts intact. Choose codes independently of version names. See [Android app versioning](https://developer.android.com/studio/publish/versioning).
 
 ## Writing release notes and changelogs
 
@@ -56,20 +56,20 @@ Lead with the most useful change for someone updating from the previous release.
 | User guide or help | Steps, gestures, menu paths, exceptions and examples people will still need after this release. | As needed |
 | Technical docs and verification records | Implementation rationale, benchmark methods, test results, signing procedures and diagnostics. Link from the changelog when useful. | As needed |
 
-These ranges come from the PComics 1.9 release guide. Treat them as editing targets. A single fix can take one sentence. If only developer tooling changed, say so plainly. Give upgrade steps, changes to Android support, data risks and security notices the space they need. Put required action near the top, even if a guide explains the details.
+The PComics 1.9 ranges are guidelines. One sentence can cover a single fix or tooling change. Put required actions first. Allow extra space for upgrade steps, Android support changes, data risks and security notices.
 
 ### Examples from PComics
 
 - **Series layouts in 1.8.** A release bullet can say “Choose a default layout for a series. Issues with a custom layout keep it.” Explain how to select **Series default** and return to **Follow series** in the user guide.
 - **Bulk imports in 1.9.** Readers need to know that the first comic appears immediately and the rest arrive in batches. The 250 ms refresh interval belongs in the changelog. The procedure for comparing intervals belongs in the benchmark guide.
 
-Keep meaningful qualifications such as “when the app can read the file directly.” Use performance figures only when representative, repeatable measurements support them. A refresh interval alone says nothing about how much faster an import finishes.
+Keep conditions such as “when the app can read the file directly.” Only quote performance gains backed by representative, repeatable measurements.
 
 ### Keeping a release in sync
 
-1. **During development**, update the current cycle's draft and any lasting user or technical guidance affected by the change. Keep previous versions' entries intact.
-2. **At release preparation**, review the whole cycle against the previous public version. Remove superseded changes, duplicate bullets and placeholders. Write each summary for its audience. Check that localized highlights convey the same benefits and caveats.
-3. **Before publishing**, match the notes and tag to `versionName`, the dated changelog entry to the intended release, and code-keyed listing files to `versionCode`. Follow the app's naming conventions and update any version references in README links, store or updater metadata. Recheck the date and code after candidate changes.
+1. **During development**, update the draft and affected guides. Preserve previous entries.
+2. **At release preparation**, compare the full cycle with the previous public version. Remove duplicates, placeholders and superseded changes. Check that translations preserve benefits and caveats.
+3. **Before publishing**, match the tag and notes to `versionName` and code-keyed listings to `versionCode`. Check the changelog date, README links and updater metadata again after candidate changes.
 
 ## Before distribution
 

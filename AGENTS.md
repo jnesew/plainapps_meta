@@ -1,6 +1,7 @@
 # Working on PlainApps Meta
 
-- Read [the handbook](README.md) first. This workspace holds family guidance. Keep implementation work in the relevant app repository and follow its own instructions there.
+- Read [the handbook](README.md) first. Keep implementation work in the relevant app repository.
+- Write concise, direct guidance for a single-maintainer project. Organize shared examples by task. Keep app inventories in the project register.
 - For UI design, feature implementation and review, explicitly [check for duplicate feedback](docs/development.md#avoid-duplicate-feedback). Identify what already communicates the result before adding a message. Preserve accessible state, useful recovery actions and errors.
 - For version updates and release preparation, apply the [release writing guide](docs/releases.md#writing-release-notes-and-changelogs). Check each audience’s summary against the full release, keep walkthroughs in user help and verify version references across affected files.
 - Separate current observations, proposed defaults and adopted decisions. Preserve each app's purpose and existing support commitments when suggesting changes.
